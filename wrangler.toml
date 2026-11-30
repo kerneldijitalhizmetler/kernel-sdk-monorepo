@@ -1,0 +1,19 @@
+name = "kernel-sdk-api"
+main = "src/index.ts"
+compatibility_date = "2026-11-01"
+
+# The account's *.workers.dev subdomain and preview URLs are disabled on purpose:
+# the Worker is only reachable through its own custom domain.
+workers_dev = false
+preview_urls = false
+
+routes = [
+  { pattern = "sdk.kerneldijital.com", custom_domain = true }
+]
+
+[observability]
+enabled = true
+
+# Secrets (never committed):
+#   ORIGIN        - required
+#   REDACT_TERMS  - optional, comma separated
